@@ -1,6 +1,4 @@
-
 const dbConfig = require("../config/db.config.js");
-
 const Sequelize = require("sequelize");
 
 const sequelize = new Sequelize(
@@ -10,7 +8,7 @@ const sequelize = new Sequelize(
   {
     host: dbConfig.HOST,
     dialect: dbConfig.dialect,
-    port: 5432,
+    port: dbConfig.port,
 
     pool: {
       max: dbConfig.pool.max,
@@ -26,6 +24,6 @@ const db = {};
 db.Sequelize = Sequelize;
 db.sequelize = sequelize;
 
-db.tutorials = require("./tutorial.model.js")(sequelize, Sequelize);
+db.artists = require("./artist.model.js")(sequelize, Sequelize);
 
 module.exports = db;
